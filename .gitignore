@@ -1,0 +1,25 @@
+# ---------- 后端 ----------
+express/target/
+express/.idea/
+express/uploads/
+express/*.log
+
+# ---------- 本地配置（含数据库密码，不提交；参考 application-example.yml）----------
+express/src/main/resources/application.yml
+
+# ---------- 小程序 ----------
+miniprogram/node_modules/
+miniprogram/.idea/
+
+# ---------- 数据库备份 / 历史产物 ----------
+db-backup/
+dist/
+docgen/
+miniprogram-demo/
+miniprogram-full-demo/
+miniprogram-auth-ocr-demo/
+uploads/
+
+# ---------- 通用 ----------
+*.log
+.DS_Store

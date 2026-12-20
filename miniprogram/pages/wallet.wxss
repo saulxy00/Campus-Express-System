@@ -1,0 +1,112 @@
+/* 钱包 */
+.page {
+  min-height: 100vh;
+  background: #f5f7f6;
+  padding: 24rpx 24rpx 60rpx;
+  box-sizing: border-box;
+}
+
+.balance-card {
+  padding: 36rpx 32rpx;
+  background: linear-gradient(135deg, #2fb344 0%, #3fc46a 100%);
+  border-radius: 20rpx;
+  box-shadow: 0 10rpx 24rpx rgba(47, 179, 68, 0.25);
+}
+
+.balance-label {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.balance-value {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 60rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.btn-row {
+  display: flex;
+  margin-top: 32rpx;
+}
+
+.btn {
+  flex: 1;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  font-size: 28rpx;
+  border-radius: 36rpx;
+}
+
+.btn.primary {
+  background: #ffffff;
+  color: #2fb344;
+  font-weight: bold;
+}
+
+.btn.ghost {
+  margin-right: 20rpx;
+  color: #ffffff;
+  border: 1rpx solid rgba(255, 255, 255, 0.7);
+}
+
+.section-title {
+  margin: 36rpx 8rpx 16rpx;
+  font-size: 26rpx;
+  color: #8a9a90;
+}
+
+.records {
+  background: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.record {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26rpx 28rpx;
+  border-bottom: 1rpx solid #f0f2f0;
+}
+
+.record:last-child {
+  border-bottom: none;
+}
+
+.record-title {
+  display: block;
+  font-size: 28rpx;
+  color: #2b3b31;
+}
+
+.record-time {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #b0b8b3;
+}
+
+.record-amount {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.record-amount.plus {
+  color: #e64340;
+}
+
+.record-amount.minus {
+  color: #2b3b31;
+}
+
+.empty {
+  text-align: center;
+  color: #b0b8b3;
+  font-size: 26rpx;
+  padding: 80rpx 0;
+}

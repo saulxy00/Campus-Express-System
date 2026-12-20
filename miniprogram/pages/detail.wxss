@@ -1,0 +1,297 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  padding-bottom: 180rpx;   /* 给底部固定按钮留位置 */
+  background: #f5f7f6;
+  box-sizing: border-box;
+}
+
+/* 顶部状态条 */
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 24rpx;
+  margin-bottom: 24rpx;
+  background: #e8f8ee;
+  border-radius: 16rpx;
+}
+
+.status-text {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #2b5b3a;
+}
+
+.price {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #e64340;
+}
+
+/* 信息卡 */
+.card {
+  padding: 0 24rpx;
+  margin-bottom: 24rpx;
+  background: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.label {
+  width: 160rpx;
+  flex-shrink: 0;
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.value {
+  flex: 1;
+  text-align: right;
+  font-size: 28rpx;
+  color: #333333;
+  word-break: break-all;
+}
+
+/* 凭证照片 */
+.photo-title {
+  padding: 24rpx 0 0;
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.photo {
+  width: 100%;
+  margin: 16rpx 0 24rpx;
+  border-radius: 12rpx;
+}
+
+/* 底部固定按钮栏 */
+.action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20rpx 24rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: #ffffff;
+  border-top: 1rpx solid #eeeeee;
+}
+
+.btn {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+}
+
+.deliver {
+  background: #2fb344;
+  color: #ffffff;
+}
+
+.cancel {
+  background: #e64340;
+  color: #ffffff;
+}
+
+.disabled {
+  background: #e6e6e6;
+  color: #999999;
+}
+
+/* ===== 以下为详情页补充样式（沿用绿色主色） ===== */
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx;
+  background: #e8f8ee;
+  border-radius: 16rpx;
+  margin: 20rpx 24rpx;
+}
+
+.status-text {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #2b5b3a;
+}
+
+.status-bar .price {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #e64340;
+}
+
+/* 取消之类的提示条 */
+.tip {
+  margin: 0 24rpx 16rpx;
+  padding: 16rpx 24rpx;
+  font-size: 24rpx;
+  color: #a56100;
+  background: #fff8e1;
+  border-radius: 12rpx;
+}
+
+.card {
+  margin: 0 24rpx 20rpx;
+  padding: 24rpx 28rpx;
+  background: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  padding: 10rpx 0;
+}
+
+.label {
+  width: 160rpx;
+  flex-shrink: 0;
+  font-size: 26rpx;
+  color: #8a9a90;
+}
+
+.value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #2b3b31;
+  word-break: break-all;
+}
+
+/* 照片卡片 */
+.photo-title {
+  font-size: 26rpx;
+  color: #8a9a90;
+  margin-bottom: 12rpx;
+}
+
+.photo {
+  width: 100%;
+  border-radius: 12rpx;
+}
+
+.photo-empty {
+  font-size: 26rpx;
+  color: #b0b8b3;
+  padding: 24rpx 0;
+}
+
+/* 联系方式按钮 */
+.call {
+  margin-left: 16rpx;
+  padding: 4rpx 16rpx;
+  font-size: 22rpx;
+  color: #2fb344;
+  border: 1rpx solid #2fb344;
+  border-radius: 20rpx;
+}
+
+/* 时间线 */
+.timeline .step {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  padding: 14rpx 0 14rpx 0;
+}
+
+.step-dot {
+  width: 16rpx;
+  height: 16rpx;
+  margin: 10rpx 18rpx 0 6rpx;
+  border-radius: 50%;
+  background: #d8e0da;
+  flex-shrink: 0;
+}
+
+.step.done .step-dot {
+  background: #2fb344;
+}
+
+.step-body {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+}
+
+.step-name {
+  font-size: 26rpx;
+  color: #9aa8a0;
+}
+
+.step.done .step-name {
+  color: #2b3b31;
+  font-weight: bold;
+}
+
+.step-time {
+  font-size: 24rpx;
+  color: #b0b8b3;
+}
+
+.step.done .step-time {
+  color: #6b7d72;
+}
+
+/* 评价 */
+.stars {
+  color: #ffb400;
+  letter-spacing: 4rpx;
+}
+
+.review-tag {
+  display: inline-block;
+  margin: 0 12rpx 8rpx 0;
+  padding: 4rpx 16rpx;
+  font-size: 22rpx;
+  color: #2fb344;
+  background: #e8f8ee;
+  border-radius: 20rpx;
+}
+
+/* 底部操作按钮 */
+.action-bar {
+  margin: 30rpx 24rpx 60rpx;
+}
+
+.btn {
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  font-size: 30rpx;
+  border-radius: 44rpx;
+}
+
+.btn.deliver {
+  background: #2fb344;
+  color: #ffffff;
+  box-shadow: 0 6rpx 16rpx rgba(47, 179, 68, 0.28);
+}
+
+.btn.cancel {
+  background: #ffffff;
+  color: #e64340;
+  border: 1rpx solid #f0c9c7;
+}
+
+.btn.disabled {
+  background: #f2f2f2;
+  color: #9aa8a0;
+}

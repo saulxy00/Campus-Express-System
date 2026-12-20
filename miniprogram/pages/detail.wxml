@@ -1,0 +1,133 @@
+<view class="page">
+
+  <block wx:if="{{order}}">
+
+    <!-- 顶部：状态 + 代取费 -->
+    <view class="status-bar">
+      <text class="status-text">{{order.statusText}}</text>
+      <text class="price">¥{{order.price}}</text>
+    </view>
+
+    <!-- 订单信息 -->
+    <view class="card">
+      <view class="row">
+        <text class="label">单号</text>
+        <text class="value">{{order.orderNo}}</text>
+      </view>
+      <view class="row">
+        <text class="label">收件人</text>
+        <text class="value">{{order.receiver}}</text>
+      </view>
+      <view class="row">
+        <text class="label">取件地点</text>
+        <text class="value">{{order.from}}</text>
+      </view>
+      <view class="row">
+        <text class="label">取件码</text>
+        <text class="value">{{order.codeText}}</text>
+      </view>
+      <view class="row">
+        <text class="label">送达地点</text>
+        <text class="value">{{order.to}}</text>
+      </view>
+      <view class="row">
+        <text class="label">重量</text>
+        <text class="value">{{order.weight}} kg</text>
+      </view>
+      <view class="row">
+        <text class="label">物品价值</text>
+        <text class="value">¥{{order.declaredValue}}</text>
+      </view>
+      <view class="row" wx:if="{{order.note}}">
+        <text class="label">备注</text>
+        <text class="value">{{order.note}}</text>
+      </view>
+    </view>
+
+    <!-- 购买凭证 -->
+    <view class="card photo-card" wx:if="{{order.proof}}">
+      <view class="photo-title">购买凭证</view>
+      <image class="photo" src="{{order.proof}}" mode="widthFix"
+             data-src="{{order.proof}}" bindtap="onPreview" />
+    </view>
+
+    <!-- 送达照片 -->
+    <view class="card photo-card" wx:if="{{order.deliverPhoto}}">
+      <view class="photo-title">送达照片</view>
+      <image class="photo" src="{{order.deliverPhoto}}" mode="widthFix"
+             data-src="{{order.deliverPhoto}}" bindtap="onPreview" />
+    </view>
+    <view class="card photo-card" wx:elif="{{order.status === 'done' || order.status === 'finished'}}">
+      <view class="photo-title">送达照片</view>
+      <view class="photo-empty">这笔演示订单没有上传照片</view>
+    </view>
+
+    <!-- 双方信息：接单后才显示代取员和联系方式 -->
+    <view class="card" wx:if="{{role !== 'visitor'}}">
+      <view class="row">
+        <text class="label">发布者</text>
+        <text class="value">{{order.publisherName || '我'}}</text>
+      </view>
+      <view class="row" wx:if="{{order.courierName}}">
+        <text class="label">代取员</text>
+        <view class="value">
+          <text>{{order.courierName}}</text>
+          <text wx:if="{{contactPhone}}" class="call" catchtap="onCall">联系 ta</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 订单进度 -->
+    <view class="card timeline">
+      <view class="photo-title">订单进度</view>
+      <view wx:for="{{steps}}" wx:key="name" class="step {{item.done ? 'done' : ''}}">
+        <view class="step-dot"></view>
+        <view class="step-body">
+          <text class="step-name">{{item.name}}</text>
+          <text class="step-time">{{item.time || '—'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 评价 -->
+    <view class="card" wx:if="{{order.review}}">
+      <view class="row">
+        <text class="label">评价</text>
+        <text class="value stars">{{order.review.starText}}</text>
+      </view>
+      <view class="row" wx:if="{{order.review.content}}">
+        <text class="label">内容</text>
+        <text class="value">{{order.review.content}}</text>
+      </view>
+    </view>
+
+    <!-- 底部按钮：按"我是谁 + 当前状态"显示 -->
+    <view class="action-bar" wx:if="{{hasAction}}">
+
+      <!-- 还没接的别人的单 -->
+      <block wx:if="{{role === 'visitor'}}">
+        <view class="btn deliver" bindtap="onAccept">接单</view>
+      </block>
+
+      <!-- 我接的单 -->
+      <block wx:elif="{{role === 'courier'}}">
+        <view wx:if="{{order.status === 'taken'}}" class="btn deliver" bindtap="onPickup">确认出库</view>
+        <view wx:elif="{{order.status === 'picked'}}" class="btn deliver" bindtap="onDeliver">确认送达</view>
+        <view wx:else class="btn disabled">等待发布者确认</view>
+      </block>
+
+      <!-- 我发的单 -->
+      <block wx:else>
+        <view wx:if="{{order.status === 'pending' || order.status === 'taken'}}"
+              class="btn cancel" bindtap="onCancel">
+          {{order.status === 'pending' ? '取消发布' : '取消订单'}}
+        </view>
+        <view wx:elif="{{order.status === 'done'}}" class="btn deliver" bindtap="onConfirm">确认收货</view>
+        <view wx:elif="{{order.status === 'finished' && !order.review}}" class="btn deliver" bindtap="goReview">去评价</view>
+      </block>
+
+    </view>
+
+  </block>
+
+</view>

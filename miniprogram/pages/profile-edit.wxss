@@ -1,0 +1,61 @@
+/* 编辑资料 */
+.page {
+  min-height: 100vh;
+  background: #f5f7f6;
+  padding: 24rpx 24rpx 60rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 8rpx 28rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid #f0f2f0;
+}
+
+.field:last-child {
+  border-bottom: none;
+}
+
+.label {
+  width: 150rpx;
+  flex-shrink: 0;
+  font-size: 28rpx;
+  color: #2b3b31;
+}
+
+.input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #2b3b31;
+  text-align: right;
+}
+
+.hint {
+  margin: 24rpx 4rpx 0;
+  font-size: 24rpx;
+  color: #a56100;
+}
+
+.hint.ok {
+  color: #2fb344;
+}
+
+.save-btn {
+  margin-top: 48rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  font-size: 30rpx;
+  color: #ffffff;
+  background: #2fb344;
+  border-radius: 44rpx;
+  box-shadow: 0 6rpx 16rpx rgba(47, 179, 68, 0.28);
+}

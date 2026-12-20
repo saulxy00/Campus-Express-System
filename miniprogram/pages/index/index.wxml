@@ -1,0 +1,66 @@
+<view class="page">
+
+<!-- ========== 顶部标题栏 ========== -->
+<view class="header">
+  <text class="title">大厅</text>
+</view>
+
+<view class="main">
+
+  <!-- 筛选区：currentStatus 等于谁的值，谁就带 active 高亮 -->
+  <view class="tabs">
+    <view wx:for="{{statusTabs}}" wx:key="value"
+          class="tab {{currentStatus === item.value ? 'active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="onStatusChange">
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 订单列表：refresher 是 scroll-view 自带的下拉刷新，比整页下拉更可靠 -->
+  <scroll-view class="list" scroll-y
+               refresher-enabled="{{true}}"
+               refresher-triggered="{{refreshing}}"
+               bindrefresherrefresh="onRefresh">
+
+    <view wx:if="{{showList.length === 0}}" class="empty">暂无订单</view>
+
+    <view wx:for="{{showList}}" wx:key="id"
+          class="card {{item.status}}"
+          hover-class="card-hover"
+          data-id="{{item.id}}"
+          bindtap="goDetail">
+
+      <!-- 左栏：信息 -->
+      <view class="info">
+        <view class="line">
+          <text wx:if="{{item.source === 'published'}}" class="tag-mine">我的</text>
+          收件人：{{item.receiver}}
+        </view>
+        <view class="line">{{item.from}} → {{item.to}}</view>
+        <view class="line">取件码：{{item.codeText}}</view>
+        <view class="line">单号：{{item.orderNo}}　{{item.weight}}kg</view>
+      </view>
+
+      <!-- 右栏：价格 + 按钮 -->
+      <view class="side">
+        <text class="price">¥{{item.price}}</text>
+
+        <!-- 我发布的：只显示状态，不可点 -->
+        <view wx:if="{{item.source === 'published'}}"
+              class="take-btn disabled">{{item.statusText}}</view>
+
+        <!-- 别人发的、待接单：可以接 -->
+        <view wx:elif="{{item.status === 'pending'}}"
+              class="take-btn" data-id="{{item.id}}" catchtap="onTake">接单</view>
+
+        <!-- 其他情况 -->
+        <view wx:else class="take-btn disabled">{{item.statusText}}</view>
+      </view>
+
+    </view>
+  </scroll-view>
+
+</view>
+
+</view>

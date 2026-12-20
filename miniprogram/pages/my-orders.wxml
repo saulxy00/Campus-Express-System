@@ -1,0 +1,40 @@
+<view class="page">
+
+  <!-- 两个 Tab：我发布的 / 我接取的 -->
+  <view class="tabs">
+    <view class="tab {{type === 'published' ? 'active' : ''}}"
+          data-type="published" bindtap="onSwitch">我发布的</view>
+    <view class="tab {{type === 'accepted' ? 'active' : ''}}"
+          data-type="accepted" bindtap="onSwitch">我接取的</view>
+  </view>
+
+  <scroll-view class="list" scroll-y
+               refresher-enabled="{{true}}"
+               refresher-triggered="{{refreshing}}"
+               bindrefresherrefresh="onRefresh">
+    <view wx:if="{{list.length === 0}}" class="empty">
+      {{type === 'published' ? '还没有发布过订单' : '还没有接过订单'}}
+    </view>
+
+    <view wx:for="{{list}}" wx:key="id"
+          class="card {{item.status}}"
+          hover-class="card-hover"
+          data-id="{{item.id}}"
+          bindtap="goDetail">
+
+      <view class="card-head">
+        <text class="no">{{item.orderNo}}</text>
+        <text class="status">{{item.statusText}}</text>
+      </view>
+
+      <view class="line">{{item.receiver}}：{{item.from}} → {{item.to}}</view>
+      <view class="line dim">{{item.createTime}} 发布　{{item.weight}}kg</view>
+
+      <view class="card-foot">
+        <text class="price">¥{{item.price}}</text>
+        <text class="go">查看详情 ›</text>
+      </view>
+    </view>
+  </scroll-view>
+
+</view>

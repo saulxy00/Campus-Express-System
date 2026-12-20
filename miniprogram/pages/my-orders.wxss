@@ -1,0 +1,108 @@
+/* 我的订单：自成一体的样式，绿色主色和首页保持一致 */
+.page {
+  min-height: 100vh;
+  background: #f5f7f6;
+  display: flex;
+  flex-direction: column;
+}
+
+.tabs {
+  display: flex;
+  background: #ffffff;
+  padding: 12rpx 24rpx;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  font-size: 28rpx;
+  color: #8a9a90;
+  padding: 16rpx 0;
+  border-radius: 12rpx;
+}
+
+.tab.active {
+  color: #2fb344;
+  font-weight: bold;
+  background: #e8f8ee;
+}
+
+.list {
+  flex: 1;
+  height: 0;
+  padding: 16rpx 24rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx 28rpx;
+  margin-bottom: 18rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.card-hover {
+  opacity: 0.9;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.no {
+  font-size: 24rpx;
+  color: #8a9a90;
+}
+
+.status {
+  font-size: 24rpx;
+  color: #2fb344;
+}
+
+/* 不同状态用不同颜色，扫一眼就能区分 */
+.card.pending .status { color: #f0a500; }
+.card.taken .status { color: #2f7bd6; }
+.card.picked .status { color: #2f7bd6; }
+.card.done .status { color: #2fb344; }
+.card.finished .status { color: #8a9a90; }
+.card.canceled .status,
+
+.line {
+  font-size: 28rpx;
+  color: #2b3b31;
+  margin: 6rpx 0;
+}
+
+.line.dim {
+  font-size: 24rpx;
+  color: #9aa8a0;
+}
+
+.card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12rpx;
+}
+
+.price {
+  color: #e64340;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.go {
+  font-size: 24rpx;
+  color: #8a9a90;
+}
+
+.empty {
+  text-align: center;
+  color: #b0b8b3;
+  font-size: 26rpx;
+  padding: 120rpx 0;
+}

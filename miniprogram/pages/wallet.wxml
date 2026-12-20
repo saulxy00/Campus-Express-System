@@ -1,0 +1,29 @@
+<view class="page">
+
+  <!-- 余额卡片 -->
+  <view class="balance-card">
+    <text class="balance-label">账户余额（元）</text>
+    <text class="balance-value">¥{{balance}}</text>
+
+    <view class="btn-row">
+      <view class="btn ghost" bindtap="onWithdraw">提现</view>
+      <view class="btn primary" bindtap="onRecharge">充值</view>
+    </view>
+  </view>
+
+  <!-- 流水 -->
+  <view class="section-title">收支明细</view>
+
+  <view class="records">
+    <view wx:if="{{records.length === 0}}" class="empty">暂无收支记录</view>
+
+    <view wx:for="{{records}}" wx:key="id" class="record">
+      <view class="record-left">
+        <text class="record-title">{{item.title}}</text>
+        <text class="record-time">{{item.time}}</text>
+      </view>
+      <text class="record-amount {{item.income ? 'plus' : 'minus'}}">{{item.amountText}}</text>
+    </view>
+  </view>
+
+</view>

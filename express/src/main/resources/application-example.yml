@@ -1,0 +1,21 @@
+# 配置模板：复制为 application.yml 后修改数据库密码即可启动
+# 真实的 application.yml 不提交到仓库（里面有本机数据库密码）
+server:
+  port: 8080
+spring:
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+  datasource:
+    url: jdbc:mysql://localhost:3306/campus_express?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    # 改成你自己的 MySQL 密码
+    password: 你的数据库密码
+    driver-class-name: com.mysql.cj.jdbc.Driver
+mybatis-plus:
+  configuration:
+    # 数据库下划线字段自动映射到 Java 驼峰属性
+    map-underscore-to-camel-case: true
+    # 控制台打印执行的 SQL，调试用
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

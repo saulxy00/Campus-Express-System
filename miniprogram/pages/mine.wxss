@@ -1,0 +1,207 @@
+/* 个人中心 */
+.page {
+  min-height: 100vh;
+  background: #f5f7f6;
+  padding-bottom: 40rpx;
+}
+
+/* ===== 顶部 ===== */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 40rpx 32rpx 56rpx;
+  background: linear-gradient(135deg, #2fb344 0%, #3fc46a 100%);
+}
+
+.avatar {
+  width: 108rpx;
+  height: 108rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #2fb344;
+  font-size: 44rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.info {
+  flex: 1;
+  margin-left: 24rpx;
+  overflow: hidden;
+}
+
+.name-row {
+  display: flex;
+  align-items: center;
+}
+
+.name {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #ffffff;
+  max-width: 300rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.badge {
+  margin-left: 14rpx;
+  padding: 2rpx 14rpx;
+  font-size: 20rpx;
+  color: #ffffff;
+  border: 1rpx solid rgba(255, 255, 255, 0.7);
+  border-radius: 20rpx;
+}
+
+.badge.ok {
+  background: #ffffff;
+  color: #2fb344;
+  border-color: #ffffff;
+}
+
+.sub {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.edit {
+  font-size: 26rpx;
+  color: #ffffff;
+  padding: 8rpx 20rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.6);
+  border-radius: 24rpx;
+}
+
+/* ===== 余额卡片（往上压一点，和顶部叠在一起） ===== */
+.balance-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -36rpx 24rpx 20rpx;
+  padding: 28rpx 32rpx;
+  background: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.balance-label {
+  display: block;
+  font-size: 24rpx;
+  color: #8a9a90;
+}
+
+.balance-value {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #2b3b31;
+}
+
+.balance-btn {
+  padding: 12rpx 28rpx;
+  font-size: 26rpx;
+  color: #2fb344;
+  background: #e8f8ee;
+  border-radius: 30rpx;
+}
+
+/* ===== 两个统计 ===== */
+.stats {
+  display: flex;
+  margin: 0 24rpx 20rpx;
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx 0;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.stat {
+  flex: 1;
+  text-align: center;
+}
+
+.num {
+  display: block;
+  font-size: 38rpx;
+  font-weight: bold;
+  color: #2fb344;
+}
+
+.txt {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #8a9a90;
+}
+
+/* ===== 功能列表 ===== */
+.cells {
+  margin: 0 24rpx;
+  background: #ffffff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 28rpx;
+  border-bottom: 1rpx solid #f0f2f0;
+}
+
+.cell:last-child {
+  border-bottom: none;
+}
+
+.cell-icon {
+  width: 52rpx;
+  height: 52rpx;
+  margin-right: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  color: #2fb344;
+  background: #e8f8ee;
+  border-radius: 50%;
+}
+
+.cell-name {
+  flex: 1;
+  font-size: 28rpx;
+  color: #2b3b31;
+}
+
+.cell-arrow {
+  font-size: 32rpx;
+  color: #c3ccc6;
+}
+
+/* 未读红点 */
+.dot {
+  min-width: 34rpx;
+  height: 34rpx;
+  padding: 0 10rpx;
+  margin-right: 10rpx;
+  line-height: 34rpx;
+  text-align: center;
+  font-size: 20rpx;
+  color: #ffffff;
+  background: #e64340;
+  border-radius: 17rpx;
+}
+
+.tip-text {
+  margin-top: 30rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #b0b8b3;
+}
